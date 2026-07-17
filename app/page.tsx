@@ -1,65 +1,49 @@
-import Image from "next/image";
+import HeroSlider from "./_components/home/HeroSlider";
+import VideoSection from "./_components/home/VideoSection";
+import TreatmentCards from "./_components/home/TreatmentCards";
+import HospitalGallery from "./_components/home/HospitalGallery";
+import LocationSection from "./_components/home/LocationSection";
+import ConsultCTA from "./_components/ui/ConsultCTA";
+import KnowhowSection from "./_components/sub/KnowhowSection";
+
+const knowhowItems = [
+  {
+    icon: "齒",
+    title: "정밀 디지털 진단",
+    description:
+      "파노라마·세팔로, 3D 구강 스캔으로 치아와 턱뼈 상태를 정확히 파악한 뒤 치료를 설계합니다.",
+  },
+  {
+    icon: "診",
+    title: "원장 직접 진료",
+    description: "상담부터 치료 마무리까지 대진 없이 원장이 처음부터 끝까지 함께합니다.",
+  },
+  {
+    icon: "笑",
+    title: "기능과 심미의 균형",
+    description: "치아 배열뿐 아니라 씹는 기능과 옆모습 라인까지 함께 고려해 설계합니다.",
+  },
+  {
+    icon: "守",
+    title: "꾸준한 사후관리",
+    description: "교정 종료 후에도 유지장치 관리와 정기 검진으로 결과를 지켜드립니다.",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+    <>
+      <HeroSlider />
+      <VideoSection />
+      <TreatmentCards />
+      <KnowhowSection
+        title="왜 서울교정치과인가"
+        subtitle="WHY US"
+        items={knowhowItems}
+      />
+      <HospitalGallery />
+      <LocationSection />
+      <ConsultCTA />
+    </>
   );
 }
